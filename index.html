@@ -1,126 +1,161 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>insaneFactory</title>
-    <meta charset="utf-8">
-    <meta name="author" content="Manuel Freiholz, Michael Stein">
-    <meta name="description" content="Developer Group Homepage of insaneFactory">
-    <meta name="keywords" content="TS3VIDEO, iF.SVNAdmin, HumbleLogging, Roundcube Plugin Persistent Login, insaneSums, ColorPicker, Software Development">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Open+Sans|Roboto|Audiowide" />
-    <link rel="stylesheet" type="text/css" href="css/main.css" />
-    <link rel="shortcut icon" type="image/png" href="img/iflogo-16x16.png" />
-    <script type="text/javascript" src="thirdparty/jquery/jquery-2.1.3.min.js"></script>
-  </head>
-  <body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>insaneFactory</title>
+  <meta name="description" content="insaneFactory – projects by a small developer group.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 0 500 500'%3E%3Crect x='-100' width='500' height='500' rx='90' fill='%230b0b0c'/%3E%3Cg fill='%23fff'%3E%3Crect x='0' y='300' width='100' height='200'/%3E%3Crect x='0' y='100' width='100' height='100'/%3E%3Crect x='100' y='200' width='200' height='100'/%3E%3Crect x='100' y='0' width='200' height='100'/%3E%3Crect x='190' y='100' width='10' height='100'/%3E%3Crect x='190' y='300' width='10' height='200'/%3E%3Crect x='100' y='490' width='90' height='10'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --fg: #f2f2f0;
+      --muted: #8a8a88;
+      --line: #26262a;
+      --accent: #ff4d2e;
+      --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding: clamp(1.5rem, 5vw, 4rem);
+    }
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(3rem, 8vh, 5rem);
+    }
 
-    <div class="top-nav">
-      <div class="logo"><a href=""><img src="img/iflogo-60x60.png" width="60" height="60"></a></div>
-      <div class="title">Home</div>
-      <ul class="links">
-        <li><a href="">Home</a></li>
-        <li><a href="#projects">Projects</a></li>
+    /* Brand */
+    header { display: flex; align-items: flex-end; gap: 1.1rem; }
+    .logo { width: 41px; height: auto; color: var(--fg); flex-shrink: 0; }
+    h1 {
+      font-family: "Share Tech Mono", var(--mono);
+      font-size: clamp(1.7rem, 7vw, 3.3rem);
+      white-space: nowrap;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 0.95;
+    }
+    h1 span { color: var(--muted); font-weight: 400; }
+
+    /* Projects */
+    .label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--line);
+    }
+    ul { list-style: none; }
+    li { border-bottom: 1px solid var(--line); }
+    .project {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.4rem 0;
+      color: inherit;
+      text-decoration: none;
+    }
+    .project .idx {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      width: 2ch;
+    }
+    .project .name {
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      transition: color 0.2s;
+    }
+    .project .url {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-left: auto;
+      transition: color 0.2s;
+    }
+    .project .arrow {
+      font-size: 1.2rem;
+      transition: transform 0.2s, color 0.2s;
+    }
+    .project:hover .name,
+    .project:hover .arrow,
+    .project:focus-visible .name,
+    .project:focus-visible .arrow { color: var(--accent); }
+    .project:hover .url { color: var(--fg); }
+    .project:hover .arrow,
+    .project:focus-visible .arrow { transform: translateX(4px); }
+    .project:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    footer {
+      max-width: 640px;
+      width: 100%;
+      margin: 3rem auto 0;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 480px) {
+      .logo { width: 29px; }
+      .project .url { display: none; }
+      .project .arrow { margin-left: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <svg class="logo" viewBox="0 0 300 500" role="img" aria-label="insaneFactory logo">
+        <g fill="currentColor">
+          <rect x="0" y="300" width="100" height="200"/>
+          <rect x="0" y="100" width="100" height="100"/>
+          <rect x="100" y="200" width="200" height="100"/>
+          <rect x="100" y="0" width="200" height="100"/>
+          <rect x="190" y="100" width="10" height="100"/>
+          <rect x="190" y="300" width="10" height="200"/>
+          <rect x="100" y="490" width="90" height="10"/>
+        </g>
+      </svg>
+      <h1>insane<span>Factory</span></h1>
+    </header>
+
+    <section aria-labelledby="projects-label">
+      <h2 class="label" id="projects-label">Projects</h2>
+      <ul>
+        <li>
+          <a class="project" href="https://omni.insanefactory.com">
+            <span class="idx">01</span>
+            <span class="name">Omni</span>
+            <span class="url">omni.insanefactory.com</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
       </ul>
-      <ul class="menutoggle">
-        <li><a href=""><img src="img/ic_menu_black_36dp.png"></a></li>
-      </ul>
-    </div>
+    </section>
+  </main>
 
-    <div class="header">
-      <h1>insaneFactory</h1>
-      <h2>Keeping it simple</h2>
-    </div>
-
-    <div class="contentsections">
-
-      <!--
-        about
-      -->
-      <a name="about" class="anchor"></a>
-      <section class="about">
-        <h1>We are</h1>
-        <div class="content">
-            A group of passionate developers who like to play with new technologies and build tools for everyday use.
-            You may follow us on our Twitter accounts: <a class="twitterlink" href="https://twitter.com/mfreiholz">@mfreiholz</a> / <a class="twitterlink" href="https://twitter.com/ifatsam">@ifatsam</a>
-            <br><br>
-            <!-- You may also visit our <a href="http://forum.insanefactory.com">community forum</a> for general news and discussions. -->
-        </div>
-      </section>
-      <div class="separator"></div>
-
-      <!--
-        projects
-      -->
-      <a name="projects" class="anchor"></a>
-      <section class="projects">
-        <h1>Our current projects</h1>
-        <div class="content">
-          <div class="project">
-            <div class="title">TS3VIDEO</div>
-            <div class="description">TS3VIDEO extends the already great voice communication software TeamSpeak with video conferencing functionality. The project provides the streaming-server and client-plugin component.</div>
-            <div class="links"><a href="https://mfreiholz.de/ts3video">Homepage</a></div>
-          </div>
-          <div class="project">
-            <div class="title">iF.SVNAdmin</div>
-            <div class="description">The iF.SVNAdmin application is a web based GUI to your Subversion authorization file. It is based on PHP 5.3 and requires a web server (Apache) to be installed. The application doesn’t need a database back end or anything similar, it is completely based on the Subversion authorization- and user authentication file. (Inludes LDAP support for users and groups)</div>
-            <div class="links"><a href="http://svnadmin.insanefactory.com/">Homepage</a> | <img src="img/GitHub-Mark-64px.png" width="16" height="16"> <a href="https://github.com/mfreiholz/iF.SVNAdmin">Sources on Github</a></div>
-          </div>
-          <div class="project">
-            <div class="title">RC Persistent Login</div>
-            <div class="description">This server-side plugin is useful for all Roundcube users who don’t like to log into their mail account each time they open their browser. The plugin stores a persistent login cookie which automatically logs the user in the next time he or she visits the Roundcube web mailer.</div>
-            <div class="links"><img src="img/GitHub-Mark-64px.png" width="16" height="16"> <a href="https://github.com/mfreiholz/Roundcube-Persistent-Login-Plugin">Sources on Github</a></div>
-          </div>
-          <div class="project">
-            <div class="title">HumbleLogging (C/C++)</div>
-            <div class="description">HumbleLogging is a lightweight C++ logging framework. It aims to be extendible, easy to understand and as fast as possible.</div>
-            <div class="links"><img src="img/GitHub-Mark-64px.png" width="16" height="16"> <a href="https://github.com/mfreiholz/humble-logging-library">Sources on Github</a></div>
-          </div>
-          <div class="project">
-            <div class="title">insaneSums</div>
-            <div class="description">insaneSums is a simple tool that allows you to calculate different hashes on files to verify their integrity. It is programmed in C++ and features a <a href="http://www.qt.io/" target="_blank">Qt</a> powered GUI for easy cross platform portability. The hash algorithms are provided by the <a href="http://www.cryptopp.com/" target="_blank">Crypto++</a> library.</div>
-            <div class="links">Download: <a href="http://downloads.insanefactory.com/insaneSums-1.3_Win64.zip">Windows (64 bit)</a> | Requires: <a href="https://www.microsoft.com/en-us/download/details.aspx?id=48145" target="_blank">Visual C++ Redistributable for Visual Studio 2015</a></div>
-          </div>
-          <!--<div class="project">
-            <div class="title">ColorPicker</div>
-            <div class="description">ColorPicker is a tool to easily pick a color on your windows desktop. It features a Qt powered GUI.</div>
-            <div class="links"><a href="#">Homepage</a> | <img src="img/GitHub-Mark-64px.png" width="16" height="16"> <a href="#">Sources on Github</a></div>
-          </div>-->
-        </div>
-      </section>
-      <div class="separator"></div>
-
-    </div>
-
-    <!--
-      footer
-    -->
-    <div class="footer">
-      <div class="copyright">Copyright &copy; 2015 insaneFactory</div>
-    </div>
-
-    <!--
-      mobile navigation
-    -->
-    <script type="text/javascript">
-    jQuery('.menutoggle a').click(function (e) {
-      e.preventDefault();
-      var eLinks = jQuery('.top-nav ul.links');
-      eLinks.toggle();
-    });
-    </script>
-
-    <!--
-      analytics
-    -->
-    <script>
-      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-      })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-      ga('create', 'UA-61191413-1', 'auto');
-      ga('send', 'pageview');
-    </script>
-
-  </body>
+  <footer>© 2026 insaneFactory</footer>
+</body>
 </html>
